@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="804" viewBox="0 0 960 804" role="img" aria-labelledby="title description">
+  <title id="title">A failed trial adds a critique to bounded memory before the actor starts again in a clean environment.</title>
+  <desc id="description">The actor uses the current trajectory and recent critiques to choose each action. Evaluate the trial at completion, a repeated cycle or the step limit. After a failure, keep the latest three critiques for the next trial and reset the environment. Success, stagnation or the trial limit ends the run.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+    <g id="play" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M19 14v20l15-10z"/></g>
+    <g id="gauge" class="glyph"><path d="M5 35a20 20 0 1 1 38 0H5ZM9 22l4 2m4-12 2 4m12-4-2 4m10 6-4 2M24 30l7-11"/><circle cx="24" cy="30" r="3"/></g>
+    <g id="target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+    <g id="note" class="glyph"><path d="M8 6h32v26H22L8 43ZM15 15h18M15 23h12"/></g>
+    <g id="check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="802" rx="24"/>
+  <g class="neutral"><path d="M480 115V149" class="line"/><path d="M474 145h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 247V281" class="line"/><path d="M474 277h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 359V393" class="line"/><path d="M474 389h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 491V525" class="line"/><path d="M474 521h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M480 623V632q0 10 -10 10H278q-10 0 -10 10V657" class="line"/><path d="M262 653h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M480 623V632q0 10 10 10H682q10 0 10 10V657" class="line"/><path d="M686 653h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M867 446H912q15 0 15 -15V217q0 -15 -15 -15H842" class="line return"/><path d="M846 196v12l-11 -6Z" fill="currentColor"/><g transform="translate(927 324) rotate(90)"><rect class="page" x="-61.8" y="-14" width="123.6" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Keep acting</text></g></g>
+  <g class="amber"><path d="M70 722H48q-15 0 -15 -15V85q0 -15 15 -15H152" class="line return"/><path d="M148 64v12l11 -6Z" fill="currentColor"/><g transform="translate(33 396) rotate(-90)"><rect class="page" x="-57" y="-14" width="114" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Next trial</text></g></g>
+  <g class="ink"><rect class="box" x="162" y="26" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="70" r="27"/><use xlink:href="#loop" transform="translate(191 53) scale(0.71)"/><text x="511" y="66" class="main" font-size="25" >Reset the trial</text><text x="511" y="92" class="body" font-size="19" >Clear the environment and retain recent critiques.</text></g>
+  <g class="green"><rect class="box" x="128" y="158" width="704" height="88" rx="16"/><circle class="well" cx="174" cy="202" r="27"/><use xlink:href="#stack" transform="translate(157 185) scale(0.71)"/><text x="511" y="198" class="title" font-size="23" >Assemble actor context</text><text x="511" y="224" class="body" font-size="19" >Combine the current trajectory with episodic memory.</text></g>
+  <g class="violet"><rect class="box" x="128" y="290" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="324" r="27"/><use xlink:href="#play" transform="translate(157 307) scale(0.71)"/><text x="511" y="332" class="title" font-size="23" >Choose an action and observe the result</text></g>
+  <g class="blue"><rect class="box" x="95" y="402" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="446" r="27"/><use xlink:href="#gauge" transform="translate(124 429) scale(0.71)"/><text x="511" y="442" class="title" font-size="23" >Check termination</text><text x="511" y="468" class="body" font-size="19" >Stop on completion, a repeated cycle or the step limit.</text></g>
+  <g class="green"><rect class="box" x="128" y="534" width="704" height="88" rx="16"/><circle class="well" cx="174" cy="578" r="27"/><use xlink:href="#target" transform="translate(157 561) scale(0.71)"/><text x="511" y="574" class="title" font-size="23" >Evaluate the trial</text><text x="511" y="600" class="body" font-size="19" >Check success and measure milestone progress.</text></g>
+  <g class="amber"><rect class="box" x="72" y="666" width="392" height="112" rx="16"/><circle class="well" cx="118" cy="722" r="27"/><use xlink:href="#note" transform="translate(101 705) scale(0.71)"/><text x="299" y="706" class="title" font-size="23" >Retry permitted</text><text x="299" y="732" class="body" font-size="19" >Reflect on the failure and keep</text><text x="299" y="756" class="body" font-size="19" >the latest three critiques.</text></g>
+  <g class="green"><rect class="box" x="496" y="666" width="392" height="112" rx="16"/><circle class="well" cx="542" cy="722" r="27"/><use xlink:href="#check" transform="translate(525 705) scale(0.71)"/><text x="723" y="706" class="title" font-size="23" >Return the run result</text><text x="723" y="732" class="body" font-size="19" >Stop on success, stagnation</text><text x="723" y="756" class="body" font-size="19" >or the trial limit.</text></g>
+</svg>
