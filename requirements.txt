@@ -1,0 +1,2 @@
+# Runtime dependencies: none (Python 3.10+ standard library only).
+# Optional live LLM backends (OPENAI_API_KEY / ANTHROPIC_API_KEY) also use stdlib urllib.request.
