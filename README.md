@@ -34,6 +34,14 @@ Language agents running multi-trial retries without persistent feedback repeat i
 | `verbal_reflexion/__main__.py` | Module entrypoint enabling `python -m verbal_reflexion`. |
 | `tests/__init__.py` | Test package marker. |
 | `tests/test_reflexion.py` | Unit tests verifying $`\Omega`$ cycle aborts, $`k`$-step loop detection, FIFO eviction across 5 failing trials, cross-trial recovery, multi-reflection retention, stagnation stopping, offline HTTP adapter parsing, and CLI execution. |
+| `tests/test_use_cases.py` | Unit tests covering all three practical use cases, live `sqlite3` oracle cross-checks, VEX grounding, defensive copying, input validation, `PYTHONHASHSEED` determinism, and benchmark harness schema checks. |
+| `use_cases/__init__.py` | Registry and public exports for the practical offline use cases. |
+| `use_cases/__main__.py` | CLI runner enabling `python -m use_cases` (`--json`, `--seed`, `--case`). |
+| `use_cases/ci_pipeline_triage.py` | Automated CI/CD failure remediation loop exercising cycle aborts, layered reflection retention, and stagnation escalation on upstream outages. |
+| `use_cases/sql_query_repair.py` | Execution-guided SQL analytics query synthesis and repair backed by a live in-memory `sqlite3` database. |
+| `use_cases/sbom_cve_triage.py` | Supply-chain CVE & SBOM dependency-graph provenance triage escaping circular dependencies and false-positive alerts. |
+| `benchmarks/__init__.py` | Public export for the offline use-case benchmark runner. |
+| `benchmarks/bench_use_cases.py` | Wall-clock (`time.perf_counter`) and peak-memory (`tracemalloc`) benchmark harness with baseline comparisons and multi-scale sweeps. |
 
 ---
 
@@ -81,6 +89,63 @@ export ANTHROPIC_API_KEY="..."
 export ANTHROPIC_MODEL="your-anthropic-model-id"
 python -m verbal_reflexion --use-llm
 ```
+
+---
+
+## Practical Use Cases
+
+Beyond the reference text-world and multi-hop QA demos, `use_cases/` provides three standalone offline engineering workflows built directly on `ReflexionEngine`, `FailureHeuristic`, `EpisodicReflectionBuffer`, and `TerminationController`:
+
+1. **Automated CI/CD Pipeline Failure Triage & Remediation** (`use_cases/ci_pipeline_triage.py`, slug: `ci_pipeline_triage`)
+   - Models six realistic build/release incidents (cache-flush stalls, 2-step dependency pin oscillations, unsafe migration bypasses, multi-layer 2-trap and 3-trap faults, and an unresolvable upstream registry 503 outage).
+   - Exercises `FailureHeuristic` early aborts (1-step and 2-step cycles), capacity-3 `EpisodicReflectionBuffer` retention across layered faults (`5/5` solvable pass rate vs `3/5` at window `1`, `1/5` randomized memoryless retry, and `0/5` deterministic memoryless retry), and `TerminationController` stagnation escalation on the unsolvable outage.
+2. **Execution-Guided SQL Analytics Query Synthesis & Repair** (`use_cases/sql_query_repair.py`, slug: `sql_query_repair`)
+   - Runs real read-only SQL queries and `PRAGMA table_info` schema probes against a live seeded in-memory `sqlite3` analytics database (`customers`, `exchange_rates`, `orders`, `refunds`) with cancelled/pending rows, multi-currency amounts, 1-to-many partial refunds, and SLA timestamps.
+   - Converts real `sqlite3.OperationalError` stalls, 2-step SLA draft oscillations, and live aggregate discrepancies (join fanout, missing status filter, missing FX conversion, integer-division truncation) into episodic critiques across four analytical query scenarios (`tier_completed_usd_revenue`, `active_enterprise_by_region`, `regional_net_revenue_after_refunds`, `monthly_sla_breach_rate`), exhibiting a strict monotonic memory-window curve (`0/4` memoryless, `2/4` at `max_reflections=1`, `3/4` at `max_reflections=2`, `4/4` at `max_reflections=3`). Custom read-only `SQLTaskSpec` tasks can also be evaluated against `SQLSandboxEnv` by supplying `actor_factory`.
+3. **Supply-Chain CVE & SBOM Provenance Investigation** (`use_cases/sbom_cve_triage.py`, slug: `sbom_cve_triage`)
+   - Traverses microservice SBOM dependency graphs and runtime security controls / lockfile overrides with strict VEX provenance grounding (inspecting the alert's canonical service, locating the vulnerable package in its reachable dependency graph, and verifying that same service's runtime controls before closing a mitigated alert).
+   - Demonstrates minimal-period `k=1` alias-lookup stall detection and `k=2` / `k=3` circular dependency cycle detection, eliminates `2/2` false-positive `AFFECTED` verdicts via episodic critiques, and achieves `4/4` triage accuracy (`42` total steps) compared to `0/4` deterministic memoryless (`45` steps), `2/4` randomized memoryless (`89` steps), and `3/4` at `max_reflections=1`.
+
+Run all practical use cases offline (zero API keys required):
+
+```bash
+# Human-readable summary for all three use cases
+python -m use_cases
+
+# Machine-readable JSON report (deterministic for a given --seed)
+python -m use_cases --json --seed 42
+
+# Execute a single use case
+python -m use_cases --case sql_query_repair
+```
+
+---
+
+## Benchmarks
+
+Run the offline benchmark harness using real `time.perf_counter()` wall-clock timing (1 unmeasured warmup + `runs` timed iterations with fixtures pre-built outside the timed loops) and a separate `tracemalloc` peak-heap pass:
+
+```bash
+# Formatted latency, throughput, memory, baseline, and scaling table
+python -m benchmarks.bench_use_cases
+
+# JSON output with customizable iteration count and seed
+python -m benchmarks.bench_use_cases --json --runs 15 --seed 42
+```
+
+Sample local measurements (`Python 3.13`, stdlib only, `runs=15`, `seed=42`, offline):
+
+| Use Case | Reflexion Mean (ms) | P50 (ms) | P95 (ms) | Ops/s | Peak Memory (KB) | Memoryless Mean (ms) | Reflexion vs Memoryless Pass Rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `ci_pipeline_triage` | 1.13 | 1.14 | 1.15 | 882.7 | 22.7 | 0.63 | `5/5` solvable (100%) vs `0/5` (0%); 1 outage escalated |
+| `sql_query_repair` | 1.48 | 1.45 | 1.58 | 675.7 | 22.8 | 1.43 | `4/4` (100%) vs `0/4` (0%) (`2/4` @ `k=1`, `3/4` @ `k=2`) |
+| `sbom_cve_triage` | 1.13 | 1.13 | 1.16 | 883.0 | 27.8 | 0.76 | `4/4` (100%) vs `0/4` (0%) (`2/4` randomized, `3/4` @ `k=1`) |
+
+Notes on measurements and scaling:
+- Fixtures (incident specifications, read-only SQLite analytics sandboxes, and SBOM dependency catalogs) are constructed outside the timed loops so latency reflects `ReflexionEngine` execution, reflection generation/parsing, and live SQLite/graph evaluation rather than fixture setup.
+- Memoryless retries execute as many or more trials and steps (`45` vs `44` steps in CI, `24` vs `16` in SQL, `45` vs `42` in SBOM) while stagnating at `0%` pass rate; they finish slightly faster in wall-clock time only because they skip critique generation, reflection-context formatting/parsing, and successful multi-join SQL queries.
+- Workload scaling measured in the same harness remains near-linear: `ci_pipeline_triage` scales from `1.13 ms` (6 incidents) to `6.70 ms` (36 incidents); `sql_query_repair` scales from `1.46 ms` (120 SQLite orders) to `5.17 ms` (1,000 orders); `sbom_cve_triage` scales from `1.12 ms` (4 CVE alerts) to `6.70 ms` (24 alerts).
+- All quality metrics are deterministic for a fixed `--seed` and invariant across `PYTHONHASHSEED`. Wall-clock latency varies slightly with host CPU load.
 
 ---
 
